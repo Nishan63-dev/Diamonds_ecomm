@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0E0E10;
+  --color-charcoal: #1A1A1E;
+  --color-ivory: #F9F8F5;
+  --color-alabaster: #F2EFE9;
+  --color-stone-line: #E4DFD5;
+  --color-champagne: #C5A059;
+  --color-champagne-dark: #A6823F;
+  --color-champagne-light: #DFC797;
+  --color-ink: #141416;
+  --color-muted: #5C5852;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+    background-color: var(--color-ivory);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+/* Subtle luxury diamond shimmer sheen on interactive elements */
+@keyframes diamond-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.luxury-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.luxury-shimmer:hover::after {
+  animation: diamond-sheen 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom dual-range slider styling */
+input[type="range"].valen-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+input[type="range"].valen-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #0E0E10;
+  border: 2px solid #C5A059;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].valen-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].valen-range::-moz-range-thumb {
+  pointer-events: auto;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #0E0E10;
+  border: 2px solid #C5A059;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .luxury-shimmer:hover::after {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styling for Admin / Customer Invoices & Comparison Dossiers */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice,
+  #printable-invoice *,
+  #printable-comparison,
+  #printable-comparison * {
+    visibility: visible;
+  }
+  #printable-invoice,
+  #printable-comparison {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+    color: black;
+  }
+}

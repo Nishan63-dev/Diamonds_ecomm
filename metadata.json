@@ -1,0 +1,6 @@
+{
+  "name": "Maison Valen — Fine Diamonds & Atelier",
+  "description": "Timeless certified natural and lab-grown diamonds, bespoke fine jewelry, interactive 4Cs grading guide, side-by-side comparison, and role-based atelier administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
