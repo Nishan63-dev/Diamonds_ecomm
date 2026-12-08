@@ -27,6 +27,7 @@ import {
 import { api } from '../lib/api';
 import { DiamondCard } from './DiamondCard';
 import { OnHandVisualizer } from './OnHandVisualizer';
+import { ProportionBlueprint } from './ProportionBlueprint';
 import { LuxuryImage } from './ShapeIcon';
 
 interface ProductDetailViewProps {
@@ -240,17 +241,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 </div>
               </div>
             ) : (
-              <div
-                className="w-full h-full transition-transform duration-200 ease-out"
-                style={
-                  zoomActive
-                    ? {
-                        transform: 'scale(2.1)',
-                        transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
-                      }
-                    : undefined
-                }
-              >
+              <div className="relative w-full h-full">
                 <LuxuryImage
                   src={diamond.images[activeImgIdx] ?? diamond.images[0] ?? ''}
                   alt={diamond.title}
@@ -258,6 +249,32 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   loading="eager"
                   className="w-full h-full object-cover"
                 />
+
+                {/* Gemologist 10× Circular Loupe Magnifier Lens */}
+                {zoomActive && (
+                  <div
+                    data-testid="gemologist-loupe-lens"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute w-44 h-44 sm:w-48 sm:h-48 rounded-full border-2 border-[#C5A059] shadow-[0_18px_48px_rgba(0,0,0,0.55)] overflow-hidden bg-[#0E0E10]"
+                    style={{
+                      left: `${Math.max(14, Math.min(86, zoomPos.x))}%`,
+                      top: `${Math.max(14, Math.min(86, zoomPos.y))}%`,
+                      transform: 'translate(-50%, -50%)',
+                      backgroundImage: `url("${diamond.images[activeImgIdx] ?? diamond.images[0] ?? ''}")`,
+                      backgroundRepeat: 'no-repeat',
+                      backgroundSize: '260%',
+                      backgroundPosition: `${zoomPos.x}% ${zoomPos.y}%`,
+                    }}
+                  >
+                    {/* Subtle Gemological Optical Reticle */}
+                    <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/25" />
+                    <div className="absolute inset-x-0 top-1/2 h-px bg-[#C5A059]/30" />
+                    <div className="absolute inset-y-0 left-1/2 w-px bg-[#C5A059]/30" />
+                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-[#0E0E10]/85 text-[#DFC797] font-mono text-[10px] tracking-[0.14em] uppercase">
+                      10× Loupe
+                    </span>
+                  </div>
+                )}
               </div>
             )}
 
@@ -270,10 +287,15 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       e.stopPropagation();
                       setZoomActive((z) => !z);
                     }}
-                    className="px-3 py-1.5 bg-[#0E0E10]/85 text-[#F9F8F5] text-xs inline-flex items-center gap-1.5 hover:bg-[#0E0E10]"
+                    aria-pressed={zoomActive}
+                    className={`px-3 py-1.5 text-xs inline-flex items-center gap-1.5 transition-colors ${
+                      zoomActive
+                        ? 'bg-[#C5A059] text-[#0E0E10] font-medium'
+                        : 'bg-[#0E0E10]/85 text-[#F9F8F5] hover:bg-[#0E0E10]'
+                    }`}
                   >
-                    <ZoomIn className="w-3.5 h-3.5 text-[#C5A059]" />
-                    {zoomActive ? 'Reset Zoom' : 'Optical Zoom'}
+                    <ZoomIn className={`w-3.5 h-3.5 ${zoomActive ? 'text-[#0E0E10]' : 'text-[#C5A059]'}`} />
+                    {zoomActive ? 'Close 10× Loupe' : '10× Optical Loupe'}
                   </button>
                 )}
                 <button
@@ -654,17 +676,23 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </div>
       </div>
 
-      {/* Complete Gemological Specifications Table */}
+      {/* Complete Gemological Specifications Table + Architectural Proportion Blueprint */}
       <section className="mt-16 pt-12 border-t border-[#E4DFD5]">
-        <div className="max-w-4xl">
+        <div className="mb-8">
           <p className="text-xs tracking-[0.18em] uppercase text-[#A6823F] mb-2">
             Gemological Dossier
           </p>
-          <h2 className="font-serif text-3xl text-[#0E0E10] mb-6">
+          <h2 className="font-serif text-3xl text-[#0E0E10]">
             Optical &amp; Physical Specifications
           </h2>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-[#E4DFD5] bg-white">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5">
+            <ProportionBlueprint diamond={diamond} />
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#E4DFD5] bg-white">
             {[
               ['Stock ID / SKU', diamond.sku],
               ['Origin Category', diamond.type === 'natural' ? 'Natural (Earth-Formed)' : 'Lab-Grown (Type IIa)'],

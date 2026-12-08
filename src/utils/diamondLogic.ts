@@ -688,3 +688,101 @@ export function parseCompareSkusFromQuery(search: string): string[] {
     .filter(Boolean)
     .slice(0, 4);
 }
+
+// --- BOURSE LEDGER PRICE-PER-CARAT & ARCHITECTURAL PROPORTION PROFILE ---
+
+export function getPricePerCarat(
+  item: Pick<DiamondItem, 'price' | 'salePrice' | 'carat'>
+): number {
+  if (!Number.isFinite(item.carat) || item.carat <= 0) return 0;
+  return Math.round(getEffectivePrice(item) / item.carat);
+}
+
+export interface DiamondProportionProfile {
+  tablePct: number;
+  depthPct: number;
+  crownPct: number;
+  pavilionPct: number;
+  opticalLabel:
+    | 'Ideal Optical Balance'
+    | 'Classic Proportions'
+    | 'Generous Spread'
+    | 'Deep Pavilion Profile';
+  inIdealTableBand: boolean;
+  inIdealDepthBand: boolean;
+  /** Precomputed SVG coordinates for a 320x215 architectural schematic */
+  geometry: {
+    cx: number;
+    tableLeftX: number;
+    tableRightX: number;
+    tableY: number;
+    girdleLeftX: number;
+    girdleRightX: number;
+    girdleTopY: number;
+    girdleBottomY: number;
+    culetY: number;
+  };
+}
+
+export function computeProportionProfile(
+  rawTablePct: number,
+  rawDepthPct: number
+): DiamondProportionProfile {
+  const safeTable = Number.isFinite(rawTablePct) && rawTablePct > 0
+    ? Math.max(48, Math.min(74, rawTablePct))
+    : 57;
+  const safeDepth = Number.isFinite(rawDepthPct) && rawDepthPct > 0
+    ? Math.max(50, Math.min(74, rawDepthPct))
+    : 61.8;
+
+  const crownPct = Number(Math.max(11, Math.min(18, 15.2 - (safeTable - 57) * 0.25)).toFixed(1));
+  const girdleThicknessPct = 3.2;
+  const pavilionPct = Number(Math.max(36, safeDepth - crownPct - girdleThicknessPct).toFixed(1));
+
+  const inIdealTableBand = safeTable >= 54 && safeTable <= 60;
+  const inIdealDepthBand = safeDepth >= 59 && safeDepth <= 63;
+
+  let opticalLabel: DiamondProportionProfile['opticalLabel'] = 'Classic Proportions';
+  if (inIdealTableBand && inIdealDepthBand) {
+    opticalLabel = 'Ideal Optical Balance';
+  } else if (safeTable >= 52 && safeTable <= 64 && safeDepth >= 57.5 && safeDepth <= 65.5) {
+    opticalLabel = 'Classic Proportions';
+  } else if (safeDepth < 57.5 || safeTable > 64) {
+    opticalLabel = 'Generous Spread';
+  } else {
+    opticalLabel = 'Deep Pavilion Profile';
+  }
+
+  const cx = 148;
+  const girdleWidth = 192;
+  const tableWidth = Math.round(girdleWidth * (safeTable / 100));
+  const totalHeight = Math.round(girdleWidth * (safeDepth / 100));
+  const tableY = 50;
+  const crownHeight = Math.max(18, Math.round(girdleWidth * (crownPct / 100)));
+  const girdleHeight = 5;
+  const girdleTopY = tableY + crownHeight;
+  const girdleBottomY = girdleTopY + girdleHeight;
+  const culetY = Math.min(198, tableY + totalHeight);
+
+  return {
+    tablePct: Number(safeTable.toFixed(1)),
+    depthPct: Number(safeDepth.toFixed(1)),
+    crownPct,
+    pavilionPct,
+    opticalLabel,
+    inIdealTableBand,
+    inIdealDepthBand,
+    geometry: {
+      cx,
+      tableLeftX: Math.round(cx - tableWidth / 2),
+      tableRightX: Math.round(cx + tableWidth / 2),
+      tableY,
+      girdleLeftX: Math.round(cx - girdleWidth / 2),
+      girdleRightX: Math.round(cx + girdleWidth / 2),
+      girdleTopY,
+      girdleBottomY,
+      culetY,
+    },
+  };
+}
+

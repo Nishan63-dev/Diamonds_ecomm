@@ -6,11 +6,13 @@ import {
   buildShareableCompareUrl,
   calculateCartTotals,
   computeOnHandScale,
+  computeProportionProfile,
   diamondsToCsv,
   filterAndSortDiamonds,
   findEquivalentOppositeDiamond,
   getBespokeSettingTotal,
   getEffectivePrice,
+  getPricePerCarat,
   parseCompareSkusFromQuery,
   parseDiamondsCsv,
   parseMeasurementsMm,
@@ -267,3 +269,26 @@ test('buildShareableCompareUrl and parseCompareSkusFromQuery round-trip up to 4 
   const query = url.slice(url.indexOf('?'));
   assert.deepEqual(parseCompareSkusFromQuery(query), ['MV-NAT-001', 'MV-LAB-003']);
 });
+
+test('getPricePerCarat uses effective sale price and guards invalid carat weights', () => {
+  assert.equal(getPricePerCarat(sampleDiamonds[0]), Math.round(17200 / 1.52));
+  assert.equal(getPricePerCarat(sampleDiamonds[1]), Math.round(3450 / 2.1));
+  assert.equal(getPricePerCarat({ price: 5000, salePrice: null, carat: 0 }), 0);
+});
+
+test('computeProportionProfile plots exact table/depth geometry and classifies optical balance', () => {
+  const ideal = computeProportionProfile(57, 61.5);
+  assert.equal(ideal.opticalLabel, 'Ideal Optical Balance');
+  assert.equal(ideal.inIdealTableBand, true);
+  assert.equal(ideal.inIdealDepthBand, true);
+  assert.ok(ideal.geometry.tableRightX > ideal.geometry.tableLeftX);
+  assert.ok(ideal.geometry.culetY > ideal.geometry.girdleBottomY);
+
+  const wide = computeProportionProfile(67, 56.5);
+  assert.equal(wide.opticalLabel, 'Generous Spread');
+  assert.ok(
+    wide.geometry.tableRightX - wide.geometry.tableLeftX >
+      ideal.geometry.tableRightX - ideal.geometry.tableLeftX
+  );
+});
+

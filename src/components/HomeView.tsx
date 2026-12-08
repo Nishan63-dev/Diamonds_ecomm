@@ -125,7 +125,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <p className="text-sm sm:text-base text-[#D6D1C8] leading-relaxed max-w-lg">
               {settings.heroSubtitle}
             </p>
-            <div className="pt-3 flex flex-wrap items-center gap-5">
+            <div className="pt-3 flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={() => onNavigate('catalog', { type: 'all', category: 'diamond' })}
@@ -137,16 +137,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('ring-builder')}
-                className="text-xs tracking-[0.14em] uppercase text-[#F9F8F5] border-b border-[#C5A059]/70 pb-1 hover:text-[#DFC797] transition-colors whitespace-nowrap"
+                className="text-xs tracking-[0.14em] uppercase text-[#F9F8F5] border-b border-[#C5A059]/80 pb-1 hover:text-[#DFC797] transition-colors whitespace-nowrap"
               >
                 Design a Bespoke Ring
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('education')}
-                className="text-xs tracking-[0.14em] uppercase text-[#D6D1C8] hover:text-[#DFC797] transition-colors whitespace-nowrap"
-              >
-                Natural vs. Lab-Grown
               </button>
             </div>
           </div>
@@ -260,15 +253,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 4. Featured Certified Diamonds & Fine Jewelry */}
-      <section className="bg-[#F2EFE9] border-y border-[#E4DFD5] py-16 lg:py-24">
+      {/* 4. Featured Certified Diamonds & Fine Jewelry — Obsidian "Velvet Tray" Contrast Band */}
+      <section
+        data-testid="obsidian-velvet-showcase"
+        className="bg-[#0E0E10] text-[#F9F8F5] border-y border-[#24242C] py-20 lg:py-24"
+      >
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-[#24242C]">
             <div>
-              <p className="text-xs tracking-[0.18em] uppercase text-[#A6823F] mb-2">
-                Vault Selection
+              <p className="text-xs tracking-[0.18em] uppercase text-[#C5A059] mb-2">
+                Vault Selection · Obsidian Presentation
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#0E0E10]">
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#F9F8F5]">
                 Featured Certified Stones &amp; Creations
               </h2>
             </div>
@@ -276,21 +272,21 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('ring-builder')}
-                className="text-xs tracking-[0.14em] uppercase text-[#A6823F] hover:text-[#0E0E10] transition-colors"
+                className="text-xs tracking-[0.14em] uppercase text-[#DFC797] hover:text-[#F9F8F5] transition-colors whitespace-nowrap"
               >
                 Bespoke Ring Builder
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('jewelry')}
-                className="text-xs tracking-[0.14em] uppercase text-[#5C5852] hover:text-[#0E0E10] transition-colors"
+                className="text-xs tracking-[0.14em] uppercase text-[#B8B2A7] hover:text-[#F9F8F5] transition-colors whitespace-nowrap"
               >
                 Fine Jewelry
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('catalog')}
-                className="text-xs tracking-[0.14em] uppercase font-medium text-[#0E0E10] border-b border-[#C5A059] pb-1 hover:text-[#A6823F] transition-colors"
+                className="text-xs tracking-[0.14em] uppercase font-medium text-[#F9F8F5] border-b border-[#C5A059] pb-1 hover:text-[#DFC797] transition-colors whitespace-nowrap"
               >
                 Full Inventory
               </button>
@@ -305,6 +301,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 currencySymbol={settings.currencySymbol}
                 isWishlisted={wishlistIds.includes(item.id)}
                 isCompared={compareIds.includes(item.id)}
+                variant="dark"
                 onSelect={onSelectDiamond}
                 onQuickView={onQuickView}
                 onToggleWishlist={onToggleWishlist}

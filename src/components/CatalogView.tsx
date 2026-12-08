@@ -1,5 +1,15 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronRight, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
+import {
+  ChevronRight,
+  Eye,
+  Heart,
+  LayoutGrid,
+  RotateCcw,
+  Scale,
+  SlidersHorizontal,
+  TableProperties,
+  X,
+} from 'lucide-react';
 import type {
   AppRoute,
   AttributeRecord,
@@ -16,9 +26,11 @@ import {
   DIAMOND_SHAPES,
   filterAndSortDiamonds,
   formatCurrency,
+  getEffectivePrice,
+  getPricePerCarat,
 } from '../utils/diamondLogic';
 import { DiamondCard } from './DiamondCard';
-import { ShapeIcon } from './ShapeIcon';
+import { LuxuryImage, ShapeIcon } from './ShapeIcon';
 
 interface CatalogViewProps {
   route: AppRoute;
@@ -52,6 +64,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   onToggleCompare,
 }) => {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<'grid' | 'ledger'>('grid');
 
   const shapeList = useMemo(() => {
     const dynamic = attributes.filter((a) => a.groupName === 'shape').map((a) => a.value);
@@ -521,7 +534,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <input
             type="search"
             value={filters.search}
@@ -550,10 +563,43 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <option value="carat_desc">Carat: High to Low</option>
             <option value="newest">Newest Arrivals</option>
           </select>
+
+          <div
+            role="group"
+            aria-label="Catalog view mode"
+            className="inline-flex border border-[#E4DFD5] bg-white p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode('grid')}
+              aria-pressed={viewMode === 'grid'}
+              className={`px-3 py-1.5 text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                viewMode === 'grid'
+                  ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
+                  : 'text-[#5C5852] hover:text-[#0E0E10]'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('ledger')}
+              aria-pressed={viewMode === 'ledger'}
+              className={`px-3 py-1.5 text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                viewMode === 'ledger'
+                  ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
+                  : 'text-[#5C5852] hover:text-[#0E0E10]'
+              }`}
+            >
+              <TableProperties className="w-3.5 h-3.5 text-[#C5A059]" />
+              <span>Bourse Ledger</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Results Grid */}
+      {/* Results Display: Editorial Grid or Antwerp Bourse Ledger */}
       {results.length === 0 ? (
         <div className="bg-white border border-[#E4DFD5] py-16 px-6 text-center space-y-4">
           <p className="font-serif text-2xl text-[#0E0E10]">
@@ -570,6 +616,151 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           >
             Reset All Filters
           </button>
+        </div>
+      ) : viewMode === 'ledger' ? (
+        <div
+          data-testid="bourse-ledger-table"
+          className="bg-white border border-[#E4DFD5] overflow-x-auto"
+        >
+          <table className="w-full text-left border-collapse min-w-[960px]">
+            <thead>
+              <tr className="bg-[#0E0E10] text-[#DFC797] text-[11px] tracking-[0.14em] uppercase">
+                <th className="py-3.5 px-4 font-medium">Piece / SKU</th>
+                <th className="py-3.5 px-3 font-medium">Origin</th>
+                <th className="py-3.5 px-3 font-medium">Shape</th>
+                <th className="py-3.5 px-3 font-medium text-right">Carat</th>
+                <th className="py-3.5 px-3 font-medium">Cut</th>
+                <th className="py-3.5 px-3 font-medium">Color</th>
+                <th className="py-3.5 px-3 font-medium">Clarity</th>
+                <th className="py-3.5 px-3 font-medium">Lab</th>
+                <th className="py-3.5 px-3 font-medium text-right">Price / ct</th>
+                <th className="py-3.5 px-4 font-medium text-right">Total Price</th>
+                <th className="py-3.5 px-4 font-medium text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#EAE5DC] text-xs">
+              {results.map((diamond) => {
+                const effectivePrice = getEffectivePrice(diamond);
+                const pricePerCarat = getPricePerCarat(diamond);
+                const isWishlisted = wishlistIds.includes(diamond.id);
+                const isCompared = compareIds.includes(diamond.id);
+
+                return (
+                  <tr
+                    key={diamond.id}
+                    className="hover:bg-[#FAF8F4] transition-colors"
+                  >
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => onSelectDiamond(diamond)}
+                          aria-label={`Inspect ${diamond.title}`}
+                          className="w-11 h-11 bg-[#F2EFE9] border border-[#E4DFD5] overflow-hidden shrink-0"
+                        >
+                          <LuxuryImage
+                            src={diamond.images[0] ?? ''}
+                            alt={diamond.title}
+                            shape={diamond.shape}
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                        <div className="min-w-0">
+                          <button
+                            type="button"
+                            onClick={() => onSelectDiamond(diamond)}
+                            className="font-serif text-sm text-[#0E0E10] hover:text-[#A6823F] text-left block truncate max-w-[230px]"
+                          >
+                            {diamond.title}
+                          </button>
+                          <span className="font-mono text-[11px] text-[#7D776E]">
+                            {diamond.sku}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-[#3A3733]">
+                      {diamond.type === 'natural' ? 'Natural' : 'Lab-Grown'}
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 text-[#141416]">
+                        <ShapeIcon shape={diamond.shape} className="w-4 h-4 text-[#A6823F]" />
+                        {diamond.shape}
+                      </span>
+                    </td>
+                    <td className="py-3 px-3 text-right font-mono tabular-nums font-medium text-[#0E0E10]">
+                      {diamond.carat.toFixed(2)}
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-[#3A3733]">{diamond.cut}</td>
+                    <td className="py-3 px-3 font-medium text-[#0E0E10]">{diamond.color}</td>
+                    <td className="py-3 px-3 font-medium text-[#0E0E10]">{diamond.clarity}</td>
+                    <td className="py-3 px-3 font-mono text-[#5C5852]">{diamond.certLab}</td>
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#5C5852]">
+                      {pricePerCarat > 0
+                        ? `${formatCurrency(pricePerCarat, settings.currencySymbol)}/ct`
+                        : '—'}
+                    </td>
+                    <td className="py-3 px-4 text-right font-medium tabular-nums text-[#0E0E10] text-sm">
+                      {formatCurrency(effectivePrice, settings.currencySymbol)}
+                    </td>
+                    <td className="py-3 px-4 text-right">
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onQuickView(diamond)}
+                          aria-label={`Quick view ${diamond.title}`}
+                          className="w-8 h-8 border border-[#E4DFD5] bg-white text-[#3A3733] hover:border-[#C5A059] hover:text-[#0E0E10] inline-flex items-center justify-center"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onToggleCompare(diamond)}
+                          aria-label={
+                            isCompared
+                              ? `Remove ${diamond.title} from compare`
+                              : `Compare ${diamond.title}`
+                          }
+                          aria-pressed={isCompared}
+                          className={`w-8 h-8 border inline-flex items-center justify-center ${
+                            isCompared
+                              ? 'border-[#C5A059] bg-[#C5A059] text-[#0E0E10]'
+                              : 'border-[#E4DFD5] bg-white text-[#3A3733] hover:border-[#C5A059]'
+                          }`}
+                        >
+                          <Scale className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onToggleWishlist(diamond.id)}
+                          aria-label={
+                            isWishlisted
+                              ? `Remove ${diamond.title} from wishlist`
+                              : `Save ${diamond.title} to wishlist`
+                          }
+                          aria-pressed={isWishlisted}
+                          className={`w-8 h-8 border inline-flex items-center justify-center ${
+                            isWishlisted
+                              ? 'border-[#0E0E10] bg-[#0E0E10] text-[#DFC797]'
+                              : 'border-[#E4DFD5] bg-white text-[#3A3733] hover:border-[#C5A059]'
+                          }`}
+                        >
+                          <Heart className="w-3.5 h-3.5" fill={isWishlisted ? 'currentColor' : 'none'} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onSelectDiamond(diamond)}
+                          className="px-3 h-8 bg-[#0E0E10] text-[#F9F8F5] text-[11px] tracking-[0.1em] uppercase hover:bg-[#232328] whitespace-nowrap"
+                        >
+                          Inspect
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
