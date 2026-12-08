@@ -99,7 +99,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div ref={rootRef}>
       {/* 1. Full-Viewport Editorial Hero */}
-      <section className="relative overflow-hidden bg-[#0E0E10] text-[#F9F8F5] min-h-[620px] lg:min-h-[680px] flex items-center">
+      <section className="relative overflow-hidden bg-[#0E0E10] text-[#F9F8F5] min-h-[540px] sm:min-h-[600px] lg:min-h-[680px] flex items-end sm:items-center">
         <div
           ref={heroBgRef}
           className="absolute inset-0 will-change-transform"
@@ -109,27 +109,27 @@ export const HomeView: React.FC<HomeViewProps> = ({
             src={settings.heroImage}
             alt="Maison Valen certified natural and lab-grown loose diamonds on dark basalt"
             loading="eager"
-            className="w-full h-full object-cover object-center opacity-90"
+            className="w-full h-full object-cover object-[72%_center] sm:object-center opacity-85 sm:opacity-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0E10]/95 via-[#0E0E10]/70 to-[#0E0E10]/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/95 via-[#0E0E10]/80 to-[#0E0E10]/45 lg:bg-gradient-to-r lg:from-[#0E0E10]/95 lg:via-[#0E0E10]/70 lg:to-[#0E0E10]/20" />
         </div>
 
-        <div className="relative z-10 max-w-[1360px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-          <div className="max-w-xl space-y-6">
-            <p className="text-xs tracking-[0.22em] uppercase text-[#DFC797]">
+        <div className="relative z-10 max-w-[1360px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
+          <div className="max-w-xl space-y-5 sm:space-y-6">
+            <p className="text-[11px] sm:text-xs tracking-[0.2em] sm:tracking-[0.22em] uppercase text-[#DFC797]">
               Antwerp &amp; Geneva · Certified Atelier
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[58px] leading-[1.06] font-normal tracking-[-0.01em] text-[#F9F8F5]">
+            <h1 className="font-serif text-[34px] sm:text-5xl lg:text-[58px] leading-[1.08] sm:leading-[1.06] font-normal tracking-[-0.01em] text-[#F9F8F5]">
               {settings.heroTitle}
             </h1>
-            <p className="text-sm sm:text-base text-[#D6D1C8] leading-relaxed max-w-lg">
+            <p className="text-sm sm:text-base text-[#E2DDD4] sm:text-[#D6D1C8] leading-relaxed max-w-lg">
               {settings.heroSubtitle}
             </p>
-            <div className="pt-3 flex flex-wrap items-center gap-6">
+            <div className="pt-2 sm:pt-3 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4 sm:gap-6">
               <button
                 type="button"
                 onClick={() => onNavigate('catalog', { type: 'all', category: 'diamond' })}
-                className="px-7 py-3.5 bg-[#C5A059] text-[#0E0E10] text-xs tracking-[0.14em] uppercase font-semibold hover:bg-[#D5B470] transition-colors inline-flex items-center gap-2.5 luxury-shimmer whitespace-nowrap"
+                className="w-full sm:w-auto justify-center px-7 py-3.5 bg-[#C5A059] text-[#0E0E10] text-xs tracking-[0.14em] uppercase font-semibold hover:bg-[#D5B470] transition-colors inline-flex items-center gap-2.5 luxury-shimmer whitespace-nowrap"
               >
                 <span>{settings.heroCta}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -166,19 +166,21 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-3">
+        <div className="grid grid-cols-5 lg:grid-cols-10 gap-2 sm:gap-3">
           {DIAMOND_SHAPES.map((shape) => (
             <button
               key={shape}
               type="button"
               onClick={() => onNavigate('catalog', { shape, type: 'all', category: 'diamond' })}
-              className="group flex flex-col items-center justify-center py-5 px-2 bg-white border border-[#E4DFD5] hover:border-[#C5A059] transition-all duration-200 hover:-translate-y-0.5"
+              className="group flex flex-col items-center justify-center py-3.5 sm:py-5 px-1 sm:px-2 bg-white border border-[#E4DFD5] hover:border-[#C5A059] transition-all duration-200 hover:-translate-y-0.5"
             >
               <ShapeIcon
                 shape={shape}
-                className="w-9 h-9 text-[#3A3733] group-hover:text-[#A6823F] transition-colors mb-2.5"
+                className="w-7 h-7 sm:w-9 sm:h-9 text-[#3A3733] group-hover:text-[#A6823F] transition-colors mb-1.5 sm:mb-2.5"
               />
-              <span className="text-xs font-medium text-[#141416]">{shape}</span>
+              <span className="text-[10px] sm:text-xs font-medium text-[#141416] truncate max-w-full">
+                {shape}
+              </span>
             </button>
           ))}
         </div>
@@ -196,12 +198,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
-            <div className="p-8 flex-1 flex flex-col justify-between gap-6">
+            <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between gap-6">
               <div className="space-y-3">
                 <p className="text-xs tracking-[0.16em] uppercase text-[#A6823F] tabular-nums">
                   Natural Origin · {naturalCount} Certified Stones
                 </p>
-                <h2 className="font-serif text-3xl text-[#0E0E10]">Natural Diamonds</h2>
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#0E0E10]">Natural Diamonds</h2>
                 <p className="text-sm text-[#5C5852] leading-relaxed">
                   Formed over billions of years beneath the earth’s crust and sourced strictly under
                   the Kimberley Process from Botswana, Canada, and Namibia. Each stone is GIA or HRD
@@ -228,12 +230,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
-            <div className="p-8 flex-1 flex flex-col justify-between gap-6">
+            <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between gap-6">
               <div className="space-y-3">
                 <p className="text-xs tracking-[0.16em] uppercase text-[#A6823F] tabular-nums">
                   Type IIa Cultivated · {labCount} Certified Stones
                 </p>
-                <h2 className="font-serif text-3xl text-[#0E0E10]">Lab-Grown Diamonds</h2>
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#0E0E10]">Lab-Grown Diamonds</h2>
                 <p className="text-sm text-[#5C5852] leading-relaxed">
                   Atomically, optically, and chemically identical to mined diamonds—cultivated via
                   CVD and HPHT in renewable-powered laboratories and certified by IGI, GCAL, and

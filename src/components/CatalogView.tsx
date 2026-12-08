@@ -205,17 +205,17 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </section>
 
       {/* Filter Bar — Responsive & Instant (Zero Page Reload) */}
-      <div className="bg-white border border-[#E4DFD5] p-4 sm:p-5 mb-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EAE5DC]">
+      <div className="bg-white border border-[#E4DFD5] p-3.5 sm:p-5 mb-6 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-[#EAE5DC]">
           {/* Type & Category Segmented Controls */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex border border-[#E4DFD5] bg-[#F9F8F5] p-0.5">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+            <div className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex border border-[#E4DFD5] bg-[#F9F8F5] p-0.5">
               {(['all', 'natural', 'lab-grown'] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => onChangeFilters({ ...filters, type: t })}
-                  className={`px-3.5 py-1.5 text-xs tracking-[0.08em] uppercase transition-colors whitespace-nowrap ${
+                  className={`px-2 sm:px-3.5 py-2 sm:py-1.5 text-[11px] sm:text-xs tracking-[0.05em] sm:tracking-[0.08em] uppercase transition-colors whitespace-nowrap text-center ${
                     filters.type === t
                       ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
                       : 'text-[#5C5852] hover:text-[#0E0E10]'
@@ -226,7 +226,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               ))}
             </div>
 
-            <div className="inline-flex border border-[#E4DFD5] bg-[#F9F8F5] p-0.5">
+            <div className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex border border-[#E4DFD5] bg-[#F9F8F5] p-0.5">
               {(['all', 'diamond', 'jewelry'] as const).map((c) => (
                 <button
                   key={c}
@@ -238,25 +238,25 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                       jewelryType: c === 'jewelry' ? filters.jewelryType : 'all',
                     })
                   }
-                  className={`px-3.5 py-1.5 text-xs tracking-[0.08em] uppercase transition-colors whitespace-nowrap ${
+                  className={`px-1.5 sm:px-3.5 py-2 sm:py-1.5 text-[10.5px] sm:text-xs tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors whitespace-nowrap text-center ${
                     filters.category === c
                       ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
                       : 'text-[#5C5852] hover:text-[#0E0E10]'
                   }`}
                 >
-                  {c === 'all' ? 'All Items' : c === 'diamond' ? 'Loose Diamonds' : 'Fine Jewelry'}
+                  {c === 'all' ? 'All Items' : c === 'diamond' ? 'Loose Stones' : 'Fine Jewelry'}
                 </button>
               ))}
             </div>
 
             {filters.category === 'jewelry' && (
-              <div className="inline-flex border border-[#E4DFD5] bg-[#F9F8F5] p-0.5">
+              <div className="flex overflow-x-auto max-w-full border border-[#E4DFD5] bg-[#F9F8F5] p-0.5">
                 {(['all', 'ring', 'earrings', 'pendant', 'bracelet'] as const).map((jt) => (
                   <button
                     key={jt}
                     type="button"
                     onClick={() => onChangeFilters({ ...filters, jewelryType: jt })}
-                    className={`px-3 py-1.5 text-xs capitalize transition-colors whitespace-nowrap ${
+                    className={`px-2.5 sm:px-3 py-1.5 text-xs capitalize transition-colors whitespace-nowrap shrink-0 ${
                       filters.jewelryType === jt
                         ? 'bg-[#C5A059] text-[#0E0E10] font-medium'
                         : 'text-[#5C5852] hover:text-[#0E0E10]'
@@ -269,14 +269,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between lg:justify-end gap-3 w-full lg:w-auto pt-1 lg:pt-0">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen((v) => !v)}
-              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 border border-[#E4DFD5] text-xs uppercase tracking-[0.1em]"
+              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 border border-[#E4DFD5] bg-[#F9F8F5] text-xs uppercase tracking-[0.1em]"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              Filters
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#A6823F]" />
+              {mobileFiltersOpen ? 'Hide Filters' : 'Filters'}
             </button>
             <button
               type="button"
@@ -293,7 +293,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} lg:block space-y-6`}>
           <div>
             <p className="text-xs tracking-[0.14em] uppercase text-[#5C5852] mb-2.5">Shape</p>
-            <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2">
+            <div className="grid grid-cols-5 lg:grid-cols-10 gap-1.5 sm:gap-2">
               {shapeList.map((shape) => {
                 const active = filters.shapes.includes(shape);
                 return (
@@ -302,13 +302,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     type="button"
                     onClick={() => toggleMulti('shapes', shape)}
                     aria-pressed={active}
-                    className={`flex flex-col items-center py-2.5 px-1.5 border text-xs transition-colors ${
+                    className={`flex flex-col items-center py-2 sm:py-2.5 px-1 sm:px-1.5 border text-[10px] sm:text-xs transition-colors ${
                       active
                         ? 'border-[#C5A059] bg-[#F9F6EF] text-[#0E0E10] font-medium'
                         : 'border-[#E4DFD5] bg-white text-[#5C5852] hover:border-[#C5A059]/60'
                     }`}
                   >
-                    <ShapeIcon shape={shape} className="w-6 h-6 mb-1" />
+                    <ShapeIcon shape={shape} className="w-5 h-5 sm:w-6 sm:h-6 mb-1" />
                     <span className="truncate max-w-full">{shape}</span>
                   </button>
                 );
@@ -534,67 +534,69 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
           <input
             type="search"
             value={filters.search}
             onChange={(e) => onChangeFilters({ ...filters, search: e.target.value })}
             placeholder="Filter by SKU, cert #, or keyword..."
             aria-label="Filter catalog by keyword"
-            className="bg-white border border-[#E4DFD5] px-3 py-2 text-xs text-[#141416] w-56 focus:outline-none focus:border-[#0E0E10]"
+            className="bg-white border border-[#E4DFD5] px-3 py-2 text-xs text-[#141416] w-full sm:w-56 focus:outline-none focus:border-[#0E0E10]"
           />
-          <label className="sr-only" htmlFor="catalog-sort">
-            Sort diamonds
-          </label>
-          <select
-            id="catalog-sort"
-            value={filters.sortBy}
-            onChange={(e) =>
-              onChangeFilters({
-                ...filters,
-                sortBy: e.target.value as DiamondFilterState['sortBy'],
-              })
-            }
-            className="bg-white border border-[#E4DFD5] px-3 py-2 text-xs text-[#141416] focus:outline-none focus:border-[#0E0E10]"
-          >
-            <option value="featured">Sort: Atelier Featured</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-            <option value="carat_desc">Carat: High to Low</option>
-            <option value="newest">Newest Arrivals</option>
-          </select>
+          <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
+            <label className="sr-only" htmlFor="catalog-sort">
+              Sort diamonds
+            </label>
+            <select
+              id="catalog-sort"
+              value={filters.sortBy}
+              onChange={(e) =>
+                onChangeFilters({
+                  ...filters,
+                  sortBy: e.target.value as DiamondFilterState['sortBy'],
+                })
+              }
+              className="flex-1 sm:flex-none min-w-0 bg-white border border-[#E4DFD5] px-2.5 sm:px-3 py-2 text-xs text-[#141416] focus:outline-none focus:border-[#0E0E10]"
+            >
+              <option value="featured">Sort: Atelier Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="carat_desc">Carat: High to Low</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
 
-          <div
-            role="group"
-            aria-label="Catalog view mode"
-            className="inline-flex border border-[#E4DFD5] bg-white p-0.5"
-          >
-            <button
-              type="button"
-              onClick={() => setViewMode('grid')}
-              aria-pressed={viewMode === 'grid'}
-              className={`px-3 py-1.5 text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
-                viewMode === 'grid'
-                  ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
-                  : 'text-[#5C5852] hover:text-[#0E0E10]'
-              }`}
+            <div
+              role="group"
+              aria-label="Catalog view mode"
+              className="inline-flex border border-[#E4DFD5] bg-white p-0.5 shrink-0"
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span>Grid</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('ledger')}
-              aria-pressed={viewMode === 'ledger'}
-              className={`px-3 py-1.5 text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
-                viewMode === 'ledger'
-                  ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
-                  : 'text-[#5C5852] hover:text-[#0E0E10]'
-              }`}
-            >
-              <TableProperties className="w-3.5 h-3.5 text-[#C5A059]" />
-              <span>Bourse Ledger</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                aria-pressed={viewMode === 'grid'}
+                className={`px-2.5 sm:px-3 py-1.5 text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                  viewMode === 'grid'
+                    ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
+                    : 'text-[#5C5852] hover:text-[#0E0E10]'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                <span>Grid</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('ledger')}
+                aria-pressed={viewMode === 'ledger'}
+                className={`px-2.5 sm:px-3 py-1.5 text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                  viewMode === 'ledger'
+                    ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
+                    : 'text-[#5C5852] hover:text-[#0E0E10]'
+                }`}
+              >
+                <TableProperties className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span>Bourse Ledger</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -622,6 +624,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           data-testid="bourse-ledger-table"
           className="bg-white border border-[#E4DFD5] overflow-x-auto"
         >
+          <p className="sm:hidden px-3.5 py-2 text-[11px] text-[#5C5852] bg-[#FAF8F4] border-b border-[#E4DFD5]">
+            Swipe horizontally to view all grades &amp; price per carat →
+          </p>
           <table className="w-full text-left border-collapse min-w-[960px]">
             <thead>
               <tr className="bg-[#0E0E10] text-[#DFC797] text-[11px] tracking-[0.14em] uppercase">

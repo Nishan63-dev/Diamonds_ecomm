@@ -183,24 +183,24 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Persistent Search Bar Drawer */}
       {searchOpen && (
-        <div className="border-t border-[#E4DFD5] bg-[#F9F8F5] py-4 px-4 sm:px-6 lg:px-8">
+        <div className="border-t border-[#E4DFD5] bg-[#F9F8F5] py-3.5 px-3 sm:px-6 lg:px-8">
           <form
             onSubmit={handleSearchSubmit}
-            className="max-w-3xl mx-auto flex items-center gap-3"
+            className="max-w-3xl mx-auto flex items-center gap-2 sm:gap-3"
           >
             <Search className="w-4 h-4 text-[#5C5852] shrink-0" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search by shape, carat, GIA/IGI certificate number, or SKU (e.g. MV-NAT-101)..."
+              placeholder="Search shape, carat, GIA/IGI #, or SKU..."
               aria-label="Search diamond inventory"
               autoFocus
-              className="flex-1 bg-transparent border-b border-[#CFC8BC] py-2 text-sm text-[#141416] placeholder:text-[#7D776E] focus:outline-none focus:border-[#0E0E10]"
+              className="flex-1 min-w-0 bg-transparent border-b border-[#CFC8BC] py-2 text-sm text-[#141416] placeholder:text-[#7D776E] focus:outline-none focus:border-[#0E0E10]"
             />
             <button
               type="submit"
-              className="px-5 py-2 bg-[#0E0E10] text-[#F9F8F5] text-xs tracking-[0.1em] uppercase whitespace-nowrap shrink-0"
+              className="px-3.5 sm:px-5 py-2 bg-[#0E0E10] text-[#F9F8F5] text-xs tracking-[0.1em] uppercase whitespace-nowrap shrink-0"
             >
               Search
             </button>
@@ -208,7 +208,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setSearchOpen(false)}
               aria-label="Close search"
-              className="p-2 text-[#5C5852] hover:text-[#0E0E10]"
+              className="p-2 text-[#5C5852] hover:text-[#0E0E10] shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -285,8 +285,8 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#E4DFD5] bg-[#F9F8F5] px-4 py-5 space-y-4">
-          <div className="flex flex-col space-y-1">
+        <div className="lg:hidden border-t border-[#E4DFD5] bg-[#F9F8F5] px-4 py-4 max-h-[calc(100dvh-72px)] overflow-y-auto shadow-xl">
+          <div className="flex flex-col">
             {[
               { id: 'home' as AppRoute, label: 'Home' },
               { id: 'natural' as AppRoute, label: 'Natural Diamonds' },
@@ -308,7 +308,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                   onNavigate(item.id);
                 }}
-                className="text-left py-2.5 px-2 text-sm text-[#141416] border-b border-[#EAE5DC] hover:text-[#A6823F]"
+                className="text-left py-3 px-2 text-sm text-[#141416] border-b border-[#EAE5DC] last:border-b-0 hover:text-[#A6823F]"
               >
                 {item.label}
               </button>

@@ -232,9 +232,9 @@ export const RingBuilderView: React.FC<RingBuilderViewProps> = ({
       {/* STEP 1: SELECT CERTIFIED DIAMOND */}
       {step === 1 && (
         <section className="space-y-6">
-          <div className="bg-white border border-[#E4DFD5] p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-1 p-1 bg-[#F2EFE9]">
+          <div className="bg-white border border-[#E4DFD5] p-4 sm:p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="grid grid-cols-3 w-full sm:w-auto sm:flex items-center gap-1 p-1 bg-[#F2EFE9]">
                 {(
                   [
                     { id: 'all', label: 'All Origins' },
@@ -246,7 +246,7 @@ export const RingBuilderView: React.FC<RingBuilderViewProps> = ({
                     key={opt.id}
                     type="button"
                     onClick={() => setTypeFilter(opt.id)}
-                    className={`px-3.5 py-1.5 text-xs transition-colors whitespace-nowrap ${
+                    className={`px-2.5 sm:px-3.5 py-2 sm:py-1.5 text-xs transition-colors whitespace-nowrap text-center ${
                       typeFilter === opt.id
                         ? 'bg-[#0E0E10] text-[#F9F8F5]'
                         : 'text-[#5C5852] hover:text-[#0E0E10]'
@@ -257,9 +257,9 @@ export const RingBuilderView: React.FC<RingBuilderViewProps> = ({
                 ))}
               </div>
 
-              <div className="flex items-center gap-3 text-xs">
+              <div className="flex items-center justify-between sm:justify-end gap-3 text-xs w-full sm:w-auto">
                 <span className="text-[#5C5852] tabular-nums">
-                  {filteredStones.length} certified stones ready for setting
+                  {filteredStones.length} certified stones
                 </span>
                 <select
                   aria-label="Sort diamonds for ring builder"
@@ -274,11 +274,11 @@ export const RingBuilderView: React.FC<RingBuilderViewProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EFECE6]">
+            <div className="flex overflow-x-auto sm:flex-wrap items-center gap-2 pt-3 pb-1 sm:pb-0 border-t border-[#EFECE6]">
               <button
                 type="button"
                 onClick={() => setShapeFilter('all')}
-                className={`px-3 py-1.5 text-xs border transition-colors ${
+                className={`px-3 py-1.5 text-xs border transition-colors whitespace-nowrap shrink-0 ${
                   shapeFilter === 'all'
                     ? 'bg-[#0E0E10] text-[#F9F8F5] border-[#0E0E10]'
                     : 'bg-white text-[#5C5852] border-[#E4DFD5] hover:border-[#C5A059]'
@@ -291,7 +291,7 @@ export const RingBuilderView: React.FC<RingBuilderViewProps> = ({
                   key={shape}
                   type="button"
                   onClick={() => setShapeFilter(shape)}
-                  className={`px-3 py-1.5 text-xs border inline-flex items-center gap-1.5 transition-colors ${
+                  className={`px-3 py-1.5 text-xs border inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                     shapeFilter === shape
                       ? 'bg-[#0E0E10] text-[#F9F8F5] border-[#0E0E10]'
                       : 'bg-white text-[#141416] border-[#E4DFD5] hover:border-[#C5A059]'
@@ -426,14 +426,14 @@ export const RingBuilderView: React.FC<RingBuilderViewProps> = ({
           {/* Right Column: Setting Style, Precious Metal, Ring Size, Engraving & Summary */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h2 className="font-serif text-2xl text-[#0E0E10]">
                   01. Choose Architectural Mounting
                 </h2>
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1 text-xs text-[#5C5852] hover:text-[#0E0E10]"
+                  className="inline-flex items-center gap-1 text-xs text-[#5C5852] hover:text-[#0E0E10] self-start sm:self-auto"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   Back to Stones

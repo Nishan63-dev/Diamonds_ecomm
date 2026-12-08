@@ -1,0 +1,21 @@
+{
+  "name": "diamonds-ecomm",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/sitemap.xml"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "maison-valen-db",
+      "database_id": "33dc78df-9e9c-4471-a54e-a6b81a95d005",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

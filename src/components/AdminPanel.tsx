@@ -462,18 +462,40 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
   return (
     <div className="min-h-screen bg-[#F5F4F0] text-[#141416] flex flex-col lg:flex-row">
-      {/* Sidebar */}
-      <aside className="w-full lg:w-[256px] bg-[#0E0E10] text-[#D6D1C8] shrink-0 flex flex-col justify-between border-r border-[#242429]">
+      {/* Sidebar (Compact horizontal bar on mobile, fixed 256px sidebar on lg+) */}
+      <aside className="w-full lg:w-[256px] bg-[#0E0E10] text-[#D6D1C8] shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#242429]">
         <div>
-          <div className="px-6 py-5 border-b border-[#242429]">
-            <p className="font-serif text-xl tracking-[0.16em] uppercase text-white">
-              {settings.storeName}
-            </p>
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#C5A059] mt-1">
-              {user.role.replace('_', ' ')} · {user.name}
-            </p>
+          <div className="px-4 sm:px-6 py-4 lg:py-5 border-b border-[#242429] flex items-center justify-between gap-3 lg:block">
+            <div className="min-w-0">
+              <p className="font-serif text-lg lg:text-xl tracking-[0.16em] uppercase text-white truncate">
+                {settings.storeName}
+              </p>
+              <p className="text-[10px] lg:text-[11px] uppercase tracking-[0.14em] text-[#C5A059] mt-0.5 lg:mt-1 truncate">
+                {user.role.replace('_', ' ')} · {user.name}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 lg:hidden shrink-0">
+              <button
+                type="button"
+                onClick={onBackToStorefront}
+                className="px-2.5 py-1.5 border border-[#32323A] text-[11px] text-[#DFC797] hover:bg-[#1A1A1F] inline-flex items-center gap-1"
+              >
+                <ArrowLeft className="w-3 h-3" /> Store
+              </button>
+              <button
+                type="button"
+                onClick={onLogout}
+                aria-label="Sign out"
+                className="p-1.5 border border-[#32323A] text-[#9E988E] hover:text-white"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
-          <nav aria-label="Admin sections" className="p-3 space-y-1">
+          <nav
+            aria-label="Admin sections"
+            className="flex lg:flex-col overflow-x-auto lg:overflow-visible p-2 lg:p-3 gap-1 lg:gap-0 lg:space-y-1"
+          >
             {navLinks
               .filter((l) => l.show)
               .map((l) => (
@@ -481,20 +503,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   key={l.id}
                   type="button"
                   onClick={() => setSection(l.id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-xs tracking-[0.04em] transition-colors ${
+                  className={`shrink-0 lg:w-full flex items-center gap-2 lg:gap-3 px-3 lg:px-3.5 py-2 lg:py-2.5 text-xs tracking-[0.04em] transition-colors whitespace-nowrap ${
                     section === l.id
-                      ? 'bg-[#1D1D22] text-white border-r-2 border-[#C5A059]'
+                      ? 'bg-[#1D1D22] text-white border-b-2 lg:border-b-0 lg:border-r-2 border-[#C5A059]'
                       : 'text-[#A9A297] hover:text-white hover:bg-[#17171B]'
                   }`}
                 >
                   {l.icon}
-                  <span className="truncate">{l.label}</span>
+                  <span className="lg:truncate">{l.label}</span>
                 </button>
               ))}
           </nav>
         </div>
 
-        <div className="p-4 border-t border-[#242429] space-y-2">
+        <div className="hidden lg:block p-4 border-t border-[#242429] space-y-2">
           <button
             type="button"
             onClick={onBackToStorefront}
@@ -515,20 +537,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* Main Content Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar Contract (Breadcrumb left + primary action right) */}
-        <header className="bg-white border-b border-[#E4DFD5] px-6 h-16 flex items-center justify-between gap-4">
-          <div className="text-xs text-[#5C5852]">
+        <header className="bg-white border-b border-[#E4DFD5] px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+          <div className="text-xs text-[#5C5852] truncate">
             Atelier Admin <span className="mx-1.5">/</span>
             <span className="text-[#0E0E10] font-medium capitalize">{section}</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {toast && (
-              <span className="text-xs text-[#A6823F] font-medium">{toast}</span>
+              <span className="hidden sm:inline text-xs text-[#A6823F] font-medium">{toast}</span>
             )}
             {isManagerPlus && (
               <button
                 type="button"
                 onClick={() => setEditingDiamond('new')}
-                className="px-4 py-2 bg-[#0E0E10] text-white text-xs tracking-[0.1em] uppercase inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2 bg-[#0E0E10] text-white text-xs tracking-[0.08em] sm:tracking-[0.1em] uppercase inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
                 <Plus className="w-3.5 h-3.5 text-[#C5A059]" /> Add Diamond
               </button>
@@ -536,7 +558,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </div>
         </header>
 
-        <main className="p-6 lg:p-8 space-y-8 flex-1 overflow-x-auto">
+        <main className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 flex-1 overflow-x-auto">
           {/* 1. DASHBOARD */}
           {section === 'dashboard' && dashboard && (
             <div className="space-y-8">

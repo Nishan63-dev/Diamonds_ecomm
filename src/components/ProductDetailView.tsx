@@ -154,6 +154,15 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
     setZoomPos({ x: Math.max(0, Math.min(100, x)), y: Math.max(0, Math.min(100, y)) });
   };
 
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!zoomActive || e.touches.length === 0) return;
+    const touch = e.touches[0];
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((touch.clientX - rect.left) / rect.width) * 100;
+    const y = ((touch.clientY - rect.top) / rect.height) * 100;
+    setZoomPos({ x: Math.max(0, Math.min(100, x)), y: Math.max(0, Math.min(100, y)) });
+  };
+
   const handleConsultSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setConsultError('');
@@ -195,6 +204,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <div className="lg:col-span-7 lg:sticky lg:top-24 space-y-4">
           <div
             onMouseMove={handleMouseMove}
+            onTouchMove={handleTouchMove}
             onMouseLeave={() => setZoomActive(false)}
             onClick={() => galleryMode === 'photo' && setZoomActive((z) => !z)}
             className={`relative aspect-square bg-[#F2EFE9] border border-[#E4DFD5] overflow-hidden ${
@@ -255,10 +265,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <div
                     data-testid="gemologist-loupe-lens"
                     aria-hidden="true"
-                    className="pointer-events-none absolute w-44 h-44 sm:w-48 sm:h-48 rounded-full border-2 border-[#C5A059] shadow-[0_18px_48px_rgba(0,0,0,0.55)] overflow-hidden bg-[#0E0E10]"
+                    className="pointer-events-none absolute w-36 h-36 sm:w-48 sm:h-48 rounded-full border-2 border-[#C5A059] shadow-[0_18px_48px_rgba(0,0,0,0.55)] overflow-hidden bg-[#0E0E10]"
                     style={{
-                      left: `${Math.max(14, Math.min(86, zoomPos.x))}%`,
-                      top: `${Math.max(14, Math.min(86, zoomPos.y))}%`,
+                      left: `${Math.max(16, Math.min(84, zoomPos.x))}%`,
+                      top: `${Math.max(16, Math.min(84, zoomPos.y))}%`,
                       transform: 'translate(-50%, -50%)',
                       backgroundImage: `url("${diamond.images[activeImgIdx] ?? diamond.images[0] ?? ''}")`,
                       backgroundRepeat: 'no-repeat',
@@ -270,7 +280,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/25" />
                     <div className="absolute inset-x-0 top-1/2 h-px bg-[#C5A059]/30" />
                     <div className="absolute inset-y-0 left-1/2 w-px bg-[#C5A059]/30" />
-                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-[#0E0E10]/85 text-[#DFC797] font-mono text-[10px] tracking-[0.14em] uppercase">
+                    <span className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-[#0E0E10]/85 text-[#DFC797] font-mono text-[10px] tracking-[0.14em] uppercase whitespace-nowrap">
                       10× Loupe
                     </span>
                   </div>
@@ -279,7 +289,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             )}
 
             {galleryMode !== 'on-hand' && (
-              <div className="absolute bottom-4 right-4 flex flex-wrap items-center justify-end gap-2">
+              <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 flex flex-wrap items-center justify-end gap-2">
                 {galleryMode === 'photo' && (
                   <button
                     type="button"
@@ -305,7 +315,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     setZoomActive(false);
                     setGalleryMode('on-hand');
                   }}
-                  className="px-3 py-1.5 bg-[#0E0E10]/85 text-[#F9F8F5] text-xs inline-flex items-center gap-1.5 hover:bg-[#0E0E10]"
+                  className="hidden sm:inline-flex px-3 py-1.5 bg-[#0E0E10]/85 text-[#F9F8F5] text-xs items-center gap-1.5 hover:bg-[#0E0E10]"
                 >
                   <Hand className="w-3.5 h-3.5 text-[#C5A059]" />
                   On-Hand Scale
@@ -318,7 +328,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       setZoomActive(false);
                       setGalleryMode((m) => (m === 'turntable' ? 'photo' : 'turntable'));
                     }}
-                    className="px-3 py-1.5 bg-[#0E0E10]/85 text-[#F9F8F5] text-xs inline-flex items-center gap-1.5 hover:bg-[#0E0E10]"
+                    className="hidden sm:inline-flex px-3 py-1.5 bg-[#0E0E10]/85 text-[#F9F8F5] text-xs items-center gap-1.5 hover:bg-[#0E0E10]"
                   >
                     <Rotate3d className="w-3.5 h-3.5 text-[#C5A059]" />
                     {galleryMode === 'turntable' ? 'Macro Photo' : '360° View'}
@@ -329,8 +339,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </div>
 
           {/* Gallery Mode Bar + Thumbnails */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:pb-0">
               {diamond.images.map((img, idx) => (
                 <button
                   key={`${img}-${idx}`}
@@ -340,7 +350,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     setActiveImgIdx(idx);
                   }}
                   aria-label={`View image ${idx + 1} of ${diamond.title}`}
-                  className={`w-16 h-16 border overflow-hidden bg-[#F2EFE9] ${
+                  className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 border overflow-hidden bg-[#F2EFE9] ${
                     activeImgIdx === idx && galleryMode === 'photo'
                       ? 'border-[#C5A059]'
                       : 'border-[#E4DFD5] opacity-75 hover:opacity-100'
@@ -351,11 +361,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               ))}
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-[#EAE5DC]">
+            <div className="flex items-center gap-1 p-1 bg-[#EAE5DC] w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setGalleryMode('photo')}
-                className={`px-3 py-1.5 text-xs transition-colors whitespace-nowrap ${
+                className={`flex-1 sm:flex-none px-3 py-2 sm:py-1.5 text-xs transition-colors whitespace-nowrap text-center ${
                   galleryMode === 'photo'
                     ? 'bg-white text-[#0E0E10] font-medium'
                     : 'text-[#5C5852] hover:text-[#0E0E10]'
@@ -369,14 +379,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   setZoomActive(false);
                   setGalleryMode('on-hand');
                 }}
-                className={`px-3 py-1.5 text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                className={`flex-1 sm:flex-none px-3 py-2 sm:py-1.5 text-xs inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
                   galleryMode === 'on-hand'
                     ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
                     : 'text-[#5C5852] hover:text-[#0E0E10]'
                 }`}
               >
                 <Hand className="w-3.5 h-3.5 text-[#C5A059]" />
-                On-Hand Scale
+                On-Hand
               </button>
               {diamond.video360Url && (
                 <button
@@ -385,7 +395,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     setZoomActive(false);
                     setGalleryMode('turntable');
                   }}
-                  className={`px-3 py-1.5 text-xs transition-colors whitespace-nowrap ${
+                  className={`flex-1 sm:flex-none px-3 py-2 sm:py-1.5 text-xs transition-colors whitespace-nowrap text-center ${
                     galleryMode === 'turntable'
                       ? 'bg-[#0E0E10] text-[#F9F8F5] font-medium'
                       : 'text-[#5C5852] hover:text-[#0E0E10]'
@@ -436,7 +446,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           {/* 4Cs Quick Summary with Interactive Explainer Tooltips */}
           <div className="space-y-2.5">
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-2">
               {(
                 [
                   { key: 'carat', label: 'Carat', val: `${diamond.carat.toFixed(2)} ct` },
@@ -551,30 +561,30 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </button>
             )}
 
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
               <button
                 type="button"
                 onClick={() => onToggleWishlist(diamond.id)}
-                className={`py-3 px-3 border text-xs flex items-center justify-center gap-1.5 transition-colors ${
+                className={`py-3 px-2 sm:px-3 border text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
                   isWishlisted
                     ? 'border-[#0E0E10] bg-[#0E0E10] text-[#DFC797]'
                     : 'border-[#E4DFD5] bg-white text-[#141416] hover:border-[#C5A059]'
                 }`}
               >
-                <Heart className="w-3.5 h-3.5" fill={isWishlisted ? 'currentColor' : 'none'} />
+                <Heart className="w-3.5 h-3.5 shrink-0" fill={isWishlisted ? 'currentColor' : 'none'} />
                 <span>{isWishlisted ? 'Saved' : 'Wishlist'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onToggleCompare(diamond)}
-                className={`py-3 px-3 border text-xs flex items-center justify-center gap-1.5 transition-colors ${
+                className={`py-3 px-2 sm:px-3 border text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
                   isCompared
                     ? 'border-[#C5A059] bg-[#F9F6EF] text-[#0E0E10] font-medium'
                     : 'border-[#E4DFD5] bg-white text-[#141416] hover:border-[#C5A059]'
                 }`}
               >
-                <Scale className="w-3.5 h-3.5" />
+                <Scale className="w-3.5 h-3.5 shrink-0" />
                 <span>{isCompared ? 'Comparing' : 'Compare'}</span>
               </button>
 
@@ -584,9 +594,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   setConsultSubmitted(false);
                   setConsultModalOpen(true);
                 }}
-                className="py-3 px-3 border border-[#E4DFD5] bg-white text-[#141416] text-xs flex items-center justify-center gap-1.5 hover:border-[#C5A059] transition-colors"
+                className="py-3 px-2 sm:px-3 border border-[#E4DFD5] bg-white text-[#141416] text-[11px] sm:text-xs flex items-center justify-center gap-1.5 hover:border-[#C5A059] transition-colors whitespace-nowrap"
               >
-                <Calendar className="w-3.5 h-3.5 text-[#A6823F]" />
+                <Calendar className="w-3.5 h-3.5 text-[#A6823F] shrink-0" />
                 <span>Consult</span>
               </button>
             </div>
@@ -753,7 +763,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           aria-modal="true"
           aria-labelledby="cert-modal-title"
         >
-          <div className="bg-[#F9F8F5] border border-[#C5A059] max-w-lg w-full p-7 space-y-5 relative">
+          <div className="bg-[#F9F8F5] border border-[#C5A059] max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-7 space-y-5 relative">
             <button
               type="button"
               onClick={() => setCertModalOpen(false)}
@@ -819,7 +829,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           aria-modal="true"
           aria-labelledby="consult-modal-title"
         >
-          <div className="bg-[#F9F8F5] border border-[#E4DFD5] max-w-lg w-full p-7 relative">
+          <div className="bg-[#F9F8F5] border border-[#E4DFD5] max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-7 relative">
             <button
               type="button"
               onClick={() => setConsultModalOpen(false)}

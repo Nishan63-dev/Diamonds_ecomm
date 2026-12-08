@@ -79,23 +79,23 @@ export const CompareView: React.FC<CompareViewProps> = ({
   ];
 
   return (
-    <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-[#E4DFD5] mb-8">
+    <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 sm:pb-8 border-b border-[#E4DFD5] mb-6 sm:mb-8">
         <div>
           <p className="text-xs tracking-[0.18em] uppercase text-[#A6823F] mb-2">
             Side-by-Side Optical Analysis
           </p>
-          <h1 className="font-serif text-4xl font-normal text-[#0E0E10]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal text-[#0E0E10]">
             Compare Certified Diamonds ({compareItems.length}/4)
           </h1>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
           {compareItems.length > 0 && (
             <>
               <button
                 type="button"
                 onClick={handleShareShortlist}
-                className="px-4 py-2.5 border border-[#E4DFD5] bg-white text-xs tracking-[0.1em] uppercase text-[#0E0E10] inline-flex items-center gap-2 hover:border-[#C5A059] transition-colors whitespace-nowrap"
+                className="justify-center px-4 py-2.5 border border-[#E4DFD5] bg-white text-xs tracking-[0.1em] uppercase text-[#0E0E10] inline-flex items-center gap-2 hover:border-[#C5A059] transition-colors whitespace-nowrap"
               >
                 {copiedUrl ? (
                   <>
@@ -112,7 +112,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="px-4 py-2.5 bg-[#0E0E10] text-[#F9F8F5] text-xs tracking-[0.1em] uppercase inline-flex items-center gap-2 hover:bg-[#232328] transition-colors whitespace-nowrap"
+                className="justify-center px-4 py-2.5 bg-[#0E0E10] text-[#F9F8F5] text-xs tracking-[0.1em] uppercase inline-flex items-center gap-2 hover:bg-[#232328] transition-colors whitespace-nowrap"
               >
                 <Printer className="w-3.5 h-3.5 text-[#C5A059]" />
                 <span>Print / Save PDF Dossier</span>
@@ -122,7 +122,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('catalog')}
-            className="text-xs tracking-[0.14em] uppercase border-b border-[#0E0E10] pb-1 ml-1 whitespace-nowrap"
+            className="text-xs tracking-[0.14em] uppercase border-b border-[#0E0E10] pb-1 self-start sm:self-auto sm:ml-1 whitespace-nowrap"
           >
             Browse Inventory
           </button>
@@ -174,20 +174,27 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </div>
           </div>
 
+          <p className="sm:hidden px-3.5 py-2 text-[11px] text-[#5C5852] bg-[#FAF9F6] border-b border-[#E4DFD5] print:hidden">
+            Swipe horizontally to compare stones side by side →
+          </p>
+
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-left">
+            <table className="w-full min-w-[560px] sm:min-w-[760px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-[#E4DFD5]">
-                  <th className="w-48 p-5 text-xs tracking-[0.14em] uppercase text-[#5C5852] align-top">
-                    Specification
+                  <th className="w-28 sm:w-48 p-3 sm:p-5 text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#5C5852] align-top sticky left-0 z-10 bg-white border-r border-[#E4DFD5]">
+                    Spec
                   </th>
                   {compareItems.map((d) => {
                     const price = getEffectivePrice(d);
                     const isBestValue = minPrice !== null && price === minPrice;
                     const isLargestCarat = maxCarat !== null && d.carat === maxCarat;
                     return (
-                      <th key={d.id} className="p-5 border-l border-[#E4DFD5] align-top">
-                        <div className="space-y-3">
+                      <th
+                        key={d.id}
+                        className="min-w-[215px] sm:min-w-[240px] p-3.5 sm:p-5 border-l border-[#E4DFD5] align-top"
+                      >
+                        <div className="space-y-2.5 sm:space-y-3">
                           <div className="relative aspect-square bg-[#F2EFE9] overflow-hidden">
                             <LuxuryImage
                               src={d.images[0] ?? ''}
@@ -204,7 +211,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
                             </button>
                           </div>
                           {(isBestValue || isLargestCarat) && (
-                            <p className="text-[11px] tracking-[0.12em] uppercase text-[#A6823F]">
+                            <p className="text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.12em] uppercase text-[#A6823F]">
                               {[
                                 isBestValue ? 'Lowest Price' : null,
                                 isLargestCarat ? 'Largest Carat' : null,
@@ -216,11 +223,11 @@ export const CompareView: React.FC<CompareViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectDiamond(d)}
-                            className="font-serif text-lg font-medium text-[#0E0E10] hover:text-[#A6823F] text-left block"
+                            className="font-serif text-base sm:text-lg font-medium text-[#0E0E10] hover:text-[#A6823F] text-left block leading-snug"
                           >
                             {d.title}
                           </button>
-                          <p className="text-base font-medium tabular-nums text-[#0E0E10]">
+                          <p className="text-sm sm:text-base font-medium tabular-nums text-[#0E0E10]">
                             {formatCurrency(price, settings.currencySymbol)}
                           </p>
                           <button
@@ -237,14 +244,14 @@ export const CompareView: React.FC<CompareViewProps> = ({
                   })}
                 </tr>
               </thead>
-              <tbody className="text-sm tabular-nums">
+              <tbody className="text-xs sm:text-sm tabular-nums">
                 {specRows.map((row) => (
                   <tr key={row.label} className="border-b border-[#EAE5DC]">
-                    <td className="px-5 py-3.5 text-xs uppercase tracking-[0.1em] text-[#5C5852] bg-[#FAF9F6]">
+                    <td className="px-3 sm:px-5 py-3 sm:py-3.5 text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.1em] text-[#5C5852] bg-[#FAF9F6] sticky left-0 z-10 border-r border-[#E4DFD5]">
                       {row.label}
                     </td>
                     {compareItems.map((d) => (
-                      <td key={d.id} className="px-5 py-3.5 border-l border-[#E4DFD5] text-[#141416]">
+                      <td key={d.id} className="px-3.5 sm:px-5 py-3 sm:py-3.5 border-l border-[#E4DFD5] text-[#141416]">
                         {row.render(d)}
                       </td>
                     ))}

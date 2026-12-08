@@ -70,7 +70,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     >
       <div className="bg-[#F9F8F5] w-full max-w-md h-full flex flex-col border-l border-[#E4DFD5] shadow-2xl">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#E4DFD5] flex items-center justify-between bg-white">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#E4DFD5] flex items-center justify-between bg-white">
           <div>
             <h2 className="font-serif text-2xl text-[#0E0E10]">Shopping Bag</h2>
             <p className="text-xs text-[#5C5852] tabular-nums">
@@ -89,7 +89,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Free Insured Shipping Notice */}
         {items.length > 0 && (
-          <div className="px-6 py-2.5 bg-[#0E0E10] text-[#DFC797] text-xs flex items-center gap-2">
+          <div className="px-4 sm:px-6 py-2.5 bg-[#0E0E10] text-[#DFC797] text-xs flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 shrink-0" />
             {totals.shippingCost === 0 ? (
               <span>Qualifies for complimentary Brink’s insured worldwide delivery.</span>
@@ -103,7 +103,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         )}
 
         {/* Items List */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-5">
           {items.length === 0 ? (
             <div className="py-16 text-center space-y-3">
               <p className="font-serif text-2xl text-[#0E0E10]">Your bag is empty</p>
@@ -192,18 +192,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Footer Totals & Coupon */}
         {items.length > 0 && (
-          <div className="px-6 py-5 bg-white border-t border-[#E4DFD5] space-y-4">
+          <div className="px-4 sm:px-6 py-4 sm:py-5 bg-white border-t border-[#E4DFD5] space-y-4">
             {/* Coupon Form */}
             {coupon ? (
-              <div className="flex items-center justify-between text-xs bg-[#F9F6EF] border border-[#C5A059] px-3 py-2">
-                <span className="inline-flex items-center gap-1.5 text-[#0E0E10] font-medium">
-                  <Tag className="w-3.5 h-3.5 text-[#A6823F]" />
-                  Coupon {coupon.code} applied (-{formatCurrency(totals.discount, settings.currencySymbol)})
+              <div className="flex items-center justify-between text-xs bg-[#F9F6EF] border border-[#C5A059] px-3 py-2 gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[#0E0E10] font-medium min-w-0">
+                  <Tag className="w-3.5 h-3.5 text-[#A6823F] shrink-0" />
+                  <span className="truncate">
+                    Coupon {coupon.code} (-{formatCurrency(totals.discount, settings.currencySymbol)})
+                  </span>
                 </span>
                 <button
                   type="button"
                   onClick={() => onApplyCoupon(null)}
-                  className="text-[#5C5852] hover:text-[#0E0E10]"
+                  className="text-[#5C5852] hover:text-[#0E0E10] shrink-0"
                 >
                   Remove
                 </button>
@@ -216,12 +218,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onChange={(e) => setCodeInput(e.target.value)}
                     placeholder="Atelier code (try VALEN10)"
                     aria-label="Coupon code"
-                    className="flex-1 bg-[#F9F8F5] border border-[#E4DFD5] px-3 py-2 text-xs focus:outline-none focus:border-[#0E0E10]"
+                    className="flex-1 min-w-0 bg-[#F9F8F5] border border-[#E4DFD5] px-3 py-2 text-xs focus:outline-none focus:border-[#0E0E10]"
                   />
                   <button
                     type="submit"
                     disabled={validating}
-                    className="px-4 py-2 border border-[#0E0E10] text-xs uppercase tracking-[0.1em] hover:bg-[#0E0E10] hover:text-white transition-colors"
+                    className="px-4 py-2 border border-[#0E0E10] text-xs uppercase tracking-[0.1em] hover:bg-[#0E0E10] hover:text-white transition-colors shrink-0"
                   >
                     Apply
                   </button>

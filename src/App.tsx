@@ -356,7 +356,7 @@ export default function App() {
       {notice && (
         <div
           role="status"
-          className="fixed bottom-6 left-6 z-40 bg-[#0E0E10] text-[#F9F8F5] border border-[#C5A059] px-4 py-2.5 text-xs tracking-[0.06em] shadow-lg"
+          className="fixed bottom-16 md:bottom-6 inset-x-4 sm:inset-x-auto sm:left-6 z-40 bg-[#0E0E10] text-[#F9F8F5] border border-[#C5A059] px-4 py-2.5 text-xs tracking-[0.06em] shadow-lg text-center sm:text-left"
         >
           {notice}
         </div>
