@@ -30,6 +30,7 @@ import {
   TrackOrderView,
 } from './components/AccountAndInfoViews';
 import { AdminPanel } from './components/AdminPanel';
+import { CookieConsent } from './components/CookieConsent';
 
 const FALLBACK_SETTINGS: SiteSettings = {
   storeName: 'Maison Valen',
@@ -514,6 +515,8 @@ export default function App() {
       </main>
 
       <Footer settings={settings} onNavigate={handleNavigate} />
+
+      <CookieConsent onNavigatePolicy={() => handleNavigate('policy')} />
 
       {/* Subtle Floating WhatsApp / Concierge Button (Desktop only to preserve mobile sticky cap) */}
       <a

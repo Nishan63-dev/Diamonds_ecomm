@@ -17,5 +17,11 @@
       "database_id": "33dc78df-9e9c-4471-a54e-a6b81a95d005",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  }
 }

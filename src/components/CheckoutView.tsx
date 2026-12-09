@@ -44,6 +44,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
 
   const totals = calculateCartTotals(
@@ -57,6 +58,10 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    if (!acceptedTerms) {
+      setError('Please accept the Terms of Sale, Privacy Policy, and Return Policy to continue.');
+      return;
+    }
     setSubmitting(true);
     try {
       const order = await api.createOrder({
@@ -338,6 +343,31 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
               ))}
             </div>
           </div>
+
+          {totals.total >= 10000 && (
+            <div className="bg-[#FBF8F1] border border-[#C5A059]/50 p-3.5 text-xs text-[#5C5852] leading-relaxed">
+              <strong className="text-[#0E0E10]">High-Value Compliance Notice (AML/KYC):</strong>{' '}
+              Orders of {formatCurrency(10000, settings.currencySymbol)} or more may require
+              government-issued identity verification prior to insured dispatch.
+            </div>
+          )}
+
+          <label className="flex items-start gap-2.5 text-xs text-[#5C5852] leading-relaxed cursor-pointer">
+            <input
+              type="checkbox"
+              checked={acceptedTerms}
+              onChange={(e) => setAcceptedTerms(e.target.checked)}
+              className="mt-0.5 accent-[#0E0E10]"
+              required
+            />
+            <span>
+              I agree to the{' '}
+              <span className="text-[#0E0E10] underline">Terms of Sale</span>,{' '}
+              <span className="text-[#0E0E10] underline">Privacy &amp; Cookie Policy</span>, and{' '}
+              <span className="text-[#0E0E10] underline">30-Day Return Policy</span> (including
+              custom/engraved order terms and applicable local customs/import duties).
+            </span>
+          </label>
 
           {error && <p className="text-xs text-red-700 bg-red-50 border border-red-200 p-3">{error}</p>}
 

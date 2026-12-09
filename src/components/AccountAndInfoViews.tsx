@@ -719,30 +719,117 @@ export const ContactAndFaqView: React.FC<{
   if (mode === 'policy') {
     return (
       <div className="max-w-3xl mx-auto px-4 py-14 space-y-10 text-sm text-[#5C5852] leading-relaxed">
-        <h1 className="font-serif text-4xl text-[#0E0E10]">
-          Returns, Privacy &amp; Atelier Terms
-        </h1>
+        <div className="space-y-2 border-b border-[#E5DFD3] pb-6">
+          <p className="text-xs tracking-[0.18em] uppercase text-[#A6823F]">
+            Global Legal &amp; Compliance
+          </p>
+          <h1 className="font-serif text-4xl text-[#0E0E10]">
+            Terms of Sale, Privacy &amp; Compliance
+          </h1>
+          <p className="text-xs text-[#8C857B]">
+            Please update the bracketed corporate placeholders below with your registered legal
+            entity details and have qualified legal counsel review before commercial launch.
+          </p>
+        </div>
+
         <section className="space-y-2">
-          <h2 className="font-serif text-2xl text-[#0E0E10]">30-Day Inspection &amp; Returns</h2>
+          <h2 className="font-serif text-2xl text-[#0E0E10]">1. Terms of Sale &amp; Custom Orders</h2>
           <p>
-            Clients may return any unworn diamond or fine jewelry piece in its original sealed
-            dossier condition within 30 calendar days of delivery for a full refund or exchange.
-            Maison Valen provides prepaid, fully insured return courier labels.
+            All orders placed through {settings.storeName} are subject to acceptance, inventory
+            verification, and payment authorization. Bespoke, engraved, or custom-sized settings
+            crafted to client specifications are final sale once production begins, except where
+            mandatory local consumer law provides otherwise.
           </p>
         </section>
+
         <section className="space-y-2">
-          <h2 className="font-serif text-2xl text-[#0E0E10]">Privacy &amp; Data Protection</h2>
+          <h2 className="font-serif text-2xl text-[#0E0E10]">2. 30-Day Inspection &amp; Returns</h2>
           <p>
-            Client contact records, insured shipping addresses, and bespoke consultation notes are
-            used exclusively for order fulfillment and atelier correspondence. Credentials are
-            protected using strong salted cryptographic hashing and never sold to third parties.
+            Clients may return any unworn, unaltered loose diamond or standard jewelry piece in its
+            original sealed dossier and certification condition within 30 calendar days of delivery
+            for a full refund or exchange. {settings.storeName} provides prepaid, fully insured
+            return courier labels where supported.
           </p>
         </section>
+
         <section className="space-y-2">
-          <h2 className="font-serif text-2xl text-[#0E0E10]">Certification &amp; Warranty</h2>
+          <h2 className="font-serif text-2xl text-[#0E0E10]">
+            3. Privacy Policy &amp; Global Data Rights (GDPR / CCPA)
+          </h2>
           <p>
-            Every Maison Valen creation carries a lifetime craftsmanship guarantee covering prong
-            inspection, ultrasonic cleaning, and independent grading authenticity.
+            Client contact records, insured shipping addresses, and consultation notes are processed
+            exclusively for order fulfillment, fraud prevention, legal compliance, and concierge
+            correspondence. Credentials are protected using strong salted cryptographic hashing and
+            never sold to third parties.
+          </p>
+          <p>
+            Depending on your jurisdiction (including the EU/UK GDPR and California CCPA/CPRA), you
+            have the right to request access to, correction of, portability of, or deletion of your
+            personal data, as well as to object to or restrict certain processing. Contact{' '}
+            <span className="text-[#0E0E10] font-medium">{settings.contactEmail}</span> to exercise
+            these rights.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-serif text-2xl text-[#0E0E10]">4. Cookie Policy</h2>
+          <p>
+            We use strictly necessary cookies/local storage for shopping bag persistence, session
+            security, and checkout. Optional analytics cookies are only used if you consent via the
+            cookie preferences banner. You may clear browser storage at any time to reset your
+            choice.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-serif text-2xl text-[#0E0E10]">
+            5. International Shipping, Customs &amp; Taxes
+          </h2>
+          <p>
+            All shipments are dispatched via insured armored or specialist courier. Depending on the
+            destination country, local VAT, GST, sales tax, and import customs duties may apply and
+            are calculated at checkout or collected by the carrier upon import (DDP/DDU as stated
+            at checkout).
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-serif text-2xl text-[#0E0E10]">
+            6. Ethical Sourcing, Kimberley Process &amp; Diamond Disclosures
+          </h2>
+          <p>
+            All natural diamonds offered by {settings.storeName} are sourced in compliance with the
+            Kimberley Process Certification Scheme (KPCS). Natural and lab-grown diamonds are
+            explicitly and separately labeled across all product listings, cart summaries, and
+            invoices in accordance with international consumer protection standards.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-serif text-2xl text-[#0E0E10]">
+            7. High-Value Order Verification (AML / KYC)
+          </h2>
+          <p>
+            To comply with international Anti-Money Laundering (AML) and Know Your Customer (KYC)
+            regulations, orders exceeding applicable regional thresholds (typically \$10,000 USD /
+            €10,000 EUR or local equivalent) may require government-issued identity verification
+            prior to insured dispatch.
+          </p>
+        </section>
+
+        <section className="space-y-2 bg-[#F7F5F0] border border-[#E5DFD3] p-5">
+          <h2 className="font-serif text-xl text-[#0E0E10]">
+            8. Corporate &amp; Regulatory Information (Impressum)
+          </h2>
+          <p>
+            <strong>Legal Entity:</strong> [Your Registered Company Name]
+            <br />
+            <strong>Registered Address:</strong> [Street, City, Postal Code, Country]
+            <br />
+            <strong>Company Registration / VAT ID:</strong> [Registration Number / Tax ID]
+            <br />
+            <strong>Compliance &amp; Privacy Contact:</strong> {settings.contactEmail} |{' '}
+            {settings.contactPhone}
           </p>
         </section>
       </div>
